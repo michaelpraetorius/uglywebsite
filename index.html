@@ -1,229 +1,144 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halo Welt</title>
-<style>
-@font-face { font-family:"Comic Neue"; src:url("fonts/comic-neue-regular.woff2") format("woff2"); font-weight:400; font-display:swap; }
-@font-face { font-family:"Comic Neue"; src:url("fonts/comic-neue-bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
-:root { color-scheme: dark; --acid:#d5ff00; --pink:#ff46ed; --cyan:#60fffb; --violet:#a345ff; }
-* { box-sizing:border-box; }
-html { background:#100425; }
-body {
-  margin:0; color:white; font-family:"Comic Sans MS","Comic Sans","Comic Neue",cursive;
-  background-color:#100425;
-  background-image:radial-gradient(circle,#9b36f7 1px,transparent 1.6px),linear-gradient(45deg,transparent 46%,#351156 47%,#351156 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,#351156 47%,#351156 53%,transparent 54%);
-  background-size:18px 18px; background-position:0 0,9px 9px,9px 9px;
-}
-a { color:var(--cyan); }
-a:hover { color:var(--acid); }
-:focus-visible { outline:3px dashed white; outline-offset:3px; }
-button,input,textarea { font:inherit; }
-button, .button { cursor:pointer; }
-.shell { width:min(1136px,calc(100% - 34px)); margin:22px auto; border:6px ridge var(--violet); background:#080217; box-shadow:0 0 0 2px #ef2aff,8px 8px #000; }
-.topbar { min-height:36px; display:flex; align-items:center; justify-content:space-between; gap:7px; padding:6px 12px; background:#080012; border-bottom:2px solid #e72bff; color:var(--cyan); font:bold 12px "Courier New",monospace; letter-spacing:1px; }
-.online { color:var(--acid); }
-.motion { color:white; background:#4d1f87; border:2px outset #ba65ff; font:bold 11px "Courier New",monospace; padding:3px 6px; }
-.ticker { background:#ecff00; color:#340055; overflow:hidden; border-bottom:4px ridge #ffd91a; font:bold 15px "Courier New",monospace; padding:9px 0; white-space:nowrap; }
-.ticker-track { display:flex; width:max-content; animation:scroll 24s linear infinite; }
-.ticker-track span { padding-right:42px; }
-.ticker.bottom { background:linear-gradient(90deg,#ff43e1,#8efbff,#50ff00,#ff43e1); border-block:3px ridge #ff6aff; }
-.bottom .ticker-track { animation-direction:reverse; animation-duration:20s; }
-@keyframes scroll { to { transform:translateX(-50%); } }
-.layout { display:grid; grid-template-columns:215px minmax(0,1fr); gap:10px; padding:10px; align-items:start; }
-aside { border:4px ridge #a443fc; background:repeating-linear-gradient(135deg,#16062d 0 7px,#200840 7px 10px); padding:10px; }
-.label { margin:0 0 9px; text-align:center; font:bold 15px "Courier New",monospace; letter-spacing:2px; padding:8px 3px; background:#8500a7; color:#fff; border:3px outset #df56ff; text-shadow:2px 2px #530048; }
-nav { display:grid; gap:7px; }
-.button {
-  display:block; text-decoration:none; padding:8px 6px; border:4px outset #a86bf8;
-  color:#fff; background:linear-gradient(#bc56ff,#4b0d98 48%,#34006a 52%,#6b24a9);
-  font:bold 14px "Courier New",monospace; text-shadow:1px 2px #2c0057;
-}
-.button:hover,.button[aria-current] { background:linear-gradient(#ecff9c,#a4ff00 45%,#56a700 53%,#bcf700); color:#180033; border-color:#c5f976; text-shadow:none; }
-.button:active { border-style:inset; }
-.divider { border:0; height:4px; background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta,red); margin:14px 0; }
-.badge { display:block; margin:9px 0; padding:6px 2px; text-align:center; font:bold 12px "Courier New",monospace; border:3px outset #77fff7; color:#06162a; background:linear-gradient(#b3fff4,#18cfc3); line-height:1.04; transform:rotate(-3deg); }
-.badge.pink { background:linear-gradient(#ffbfea,#f70d9d); color:#290027; border-color:#ff68d3; transform:rotate(3deg); }
-.badge.yellow { background:linear-gradient(#ffffa7,#ffd61c); border-color:#fff052; transform:rotate(-2deg); }
-.sidebar-note { color:#f7baff; text-align:center; font: bold 11px/1.5 "Courier New",monospace; margin-bottom:0; }
-main { min-width:0; display:grid; gap:10px; }
-.panel { border:4px ridge #a445f0; }
-.hero {
-  position:relative; isolation:isolate; display:grid; align-content:center; text-align:center; overflow:hidden; min-height:306px;
-  background:radial-gradient(ellipse at 50% 70%,#280754,#0b0330 52%,#050019 85%);
-  border-color:#ce43ff;
-}
-.stars { position:absolute; inset:0; width:100%; height:100%; z-index:-1; image-rendering:pixelated; }
-.pixel { image-rendering:pixelated; display:block; }
-.planet { position:absolute; z-index:-1; width:clamp(54px,13%,110px); animation:float 3.5s ease-in-out infinite alternate; }
-.earth { top:40px; left:22px; }
-.saturn { right:19px; bottom:25px; animation-delay:-2s; }
-@keyframes float { to { transform:translateY(-9px); } }
-.hero-kicker { color:var(--acid); font:bold 14px "Courier New",monospace; letter-spacing:3px; margin:0 2px 9px; text-shadow:2px 2px #4e0a70; }
-h1 { margin:0; color:#f8ff04; font:italic 950 clamp(50px,8.5vw,120px)/.95 "Arial Black","DejaVu Sans",sans-serif; letter-spacing:-.08em; padding:0 .14em .04em 0; white-space:nowrap; -webkit-text-stroke:1px #fff675; text-shadow:2px 2px #e829f0,4px 4px #e829f0,6px 6px #b226f0,8px 8px #6d27da,10px 10px #321bc1,12px 12px #1a158c; transform:rotate(-5deg); }
-.hero-sub { color:#77fffc; text-shadow:2px 2px #a000dd; font:bold clamp(14px,2.4vw,25px)/1.15 "Comic Sans MS","Comic Neue",cursive; transform:rotate(2deg); margin:18px 0 9px; }
-.new { justify-self:center; font:bold 13px "Courier New",monospace; color:#ffff00; background:#bb007c; border:2px dashed #ff86f6; padding:4px 9px; transform:rotate(-4deg); margin-top:5px; }
-.blink { animation:blink 1.35s steps(1,end) infinite; }
-@keyframes blink { 65% { opacity:.27; } }
-.welcome { display:grid; grid-template-columns:minmax(0,1fr) 160px; align-items:center; gap:12px; padding:14px 19px; background:repeating-linear-gradient(0deg,#080223 0 5px,#120433 5px 7px); }
-.welcome h2 { color:var(--acid); font:bold clamp(22px,3vw,34px)/1.1 "Comic Sans MS","Comic Neue",cursive; margin:0 0 9px; text-shadow:3px 3px #a500da; }
-.welcome p { margin:6px 0; line-height:1.35; color:#f8d7ff; font-size:clamp(15px,2vw,19px); }
-.welcome strong { color:var(--pink); }
-.welcome .signoff { color:var(--cyan); }
-.pc { width:100%; max-width:142px; margin:auto; }
-.construction { display:grid; grid-template-columns:72px minmax(0,1fr) 66px; align-items:center; gap:10px; padding:10px 13px; border-color:#ffe600; background:repeating-linear-gradient(-45deg,#ffdf00 0 12px,#100819 12px 24px); }
-.work-sign { width:100%; }
-.construction-copy { text-align:center; background:#160819; border:2px solid #ffee00; padding:6px; }
-.construction h2 { color:#ffea00; margin:0; font:bold clamp(17px,2.4vw,27px)/1 "Courier New",monospace; text-shadow:2px 2px #a53000; }
-.construction p { margin:4px 0 0; color:#ffeeb8; font:bold 12px "Courier New",monospace; }
-.counter-panel { padding:9px; text-align:center; background:linear-gradient(95deg,#310776,#08001f 35% 65%,#310776); }
-.counter-panel h2 { color:var(--cyan); text-transform:uppercase; font:bold 14px "Courier New",monospace; letter-spacing:2px; margin:0 0 6px; }
-.digits { display:inline-flex; gap:2px; background:#160416; border:4px inset #bc55ff; padding:3px; }
-.digits span { display:block; min-width:23px; color:#aaff00; text-shadow:0 0 5px #71fe00; background:linear-gradient(#182018 49%,#080d08 50% 52%,#131c13 53%); border:1px solid #334322; font:bold 25px/1.2 "Courier New",monospace; }
-.extras { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.box { min-width:0; padding:12px; background:#180630; color:#ffe1ff; }
-.box h2 { color:var(--pink); text-shadow:2px 2px #7f00aa; margin:0 0 8px; }
-.box ul { margin:0; padding-left:22px; }
-.box li { margin:4px 0; }
-.box p { margin:5px 0; }
-.guestbook { grid-column:1/-1; }
-.guestbook form { display:grid; grid-template-columns:1fr 2fr auto; align-items:end; gap:8px; }
-.guestbook label { display:grid; gap:3px; }
-.guestbook :is(input,textarea) { min-width:0; width:100%; border:3px inset #c85eff; background:#090015; color:#fff; padding:5px; }
-.guestbook textarea { height:38px; min-height:38px; resize:vertical; }
-#entries { padding:0; list-style:none; overflow-wrap:anywhere; }
-#entries li { border-top:1px dotted #da50ff; padding:5px 2px; white-space:pre-wrap; }
-#entries strong { color:var(--acid); }
-footer { border-top:3px ridge #c644ff; text-align:center; padding:9px 10px; color:#f6afff; font:bold 12px/1.6 "Courier New",monospace; }
-footer a { margin-left:8px; }
-.motion-off *, .motion-off *::before, .motion-off *::after { animation-play-state:paused !important; }
-@media (prefers-reduced-motion: reduce) { body:not(.motion-on) * { animation-play-state:paused !important; } }
-@media (max-width:760px) {
-  .shell { width:calc(100% - 16px); margin:10px auto; border-width:4px; }
-  .layout { grid-template-columns:minmax(0,1fr); padding:6px; gap:6px; }
-  aside { padding:5px; }
-  aside .label, aside .divider, .badges, .sidebar-note { display:none; }
-  nav { grid-template-columns:repeat(4,1fr); gap:3px; }
-  nav .button { padding:5px 2px; text-align:center; font-size:clamp(9px,2.35vw,13px); border-width:3px; }
-  .hero { min-height:245px; }
-  h1 { font-size:clamp(44px,12vw,87px); }
-  .earth { left:8px; top:14px; }
-  .saturn { right:7px; bottom:12px; }
-  .hero-kicker { letter-spacing:1px; }
-  .welcome { grid-template-columns:minmax(0,1fr) 24%; padding:11px; }
-  .construction { grid-template-columns:38px minmax(0,1fr) 32px; padding:7px; gap:6px; }
-}
-@media (max-width:490px) {
-  .topbar { font-size:9px; letter-spacing:0; padding-inline:5px; }
-  .motion { font-size:9px; }
-  .extras, .guestbook form { grid-template-columns:1fr; }
-  .hero-sub { margin-top:14px; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6ffe9">
+  <meta name="description" content="Hello World. My personal homepage since 1997, with cool links and a guestbook.">
+  <title>Hello World</title>
+  <!-- Adapted from Luisa’s homepage: https://github.com/luibaerbf/testrep/tree/fb6199e -->
+  <link rel="stylesheet" href="green.css">
+  <link rel="preload" href="images/earth.webp" as="image">
 </head>
-<body>
-<div class="shell" id="start">
-  <header>
-    <div class="topbar"><span>■ HALO WELT // HOME ★ 1997</span><span class="online">● ONLINE</span><button type="button" class="motion" id="motion">Ⅱ Animation aus</button></div>
-    <div class="ticker" aria-label="Willkommen auf meiner Homepage! Neu im Netz: Mein Gästebuch!">
-      <div class="ticker-track" aria-hidden="true">
-        <span>✦ ✦ ✦ &nbsp; WILLKOMMEN AUF MEINER HOMEPAGE! &nbsp; ★ &nbsp; DU BIST JETZT IM INTERNET!!! &nbsp; ★ &nbsp; BITTE INS GÄSTEBUCH EINTRAGEN &nbsp; ✦ ✦ ✦</span>
-        <span>✦ ✦ ✦ &nbsp; WILLKOMMEN AUF MEINER HOMEPAGE! &nbsp; ★ &nbsp; DU BIST JETZT IM INTERNET!!! &nbsp; ★ &nbsp; BITTE INS GÄSTEBUCH EINTRAGEN &nbsp; ✦ ✦ ✦</span>
-      </div>
+<body id="start">
+  <a class="skip-link" href="#inhalt">Skip to content</a>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="wordmark" href="#start">
+        <span class="orbit-mark" aria-hidden="true"></span>
+        Hello World
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#start" aria-current="location">Home</a>
+        <a href="#ich">About Me</a>
+        <a href="#links">Cool Links</a>
+        <a href="#gaestebuch">Guestbook</a>
+      </nav>
+      <span class="online">Online</span>
     </div>
   </header>
-  <div class="layout">
-    <aside aria-label="Seitenmenü">
-      <p class="label">★ NAVIGATION ★</p>
-      <nav aria-label="Hauptnavigation">
-        <a class="button" href="#start" aria-current="location">► Startseite</a>
-        <a class="button" href="#ich">► Über mich</a>
-        <a class="button" href="#links">► Coole Links</a>
-        <a class="button" href="#gaestebuch">► Gästebuch</a>
-      </nav>
-      <hr class="divider">
-      <div class="badges">
-        <span class="badge">BEST VIEWED IN<br>800 × 600</span>
-        <span class="badge pink">★ 100% HANDGEMACHT ★<br>MIT HTML</span>
-        <span class="badge yellow">56K MODEM<br>POWERED!</span>
+
+  <main id="inhalt" tabindex="-1">
+    <section class="hero" aria-labelledby="titel">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="page-width hero-content">
+        <p class="eyebrow">My personal homepage <span aria-hidden="true">·</span> Since 1997</p>
+        <h1 id="titel">Hello World<span>.</span></h1>
+        <p class="hero-subtitle">Welcome to cyberspace!</p>
+        <a class="pill hero-link" href="#willkommen">Explore the homepage <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="sidebar-note">★ IM NETZ SEIT 1997 ★</p>
-    </aside>
-    <main>
-      <section class="panel hero" aria-labelledby="titel">
-        <canvas class="stars" id="stars" width="424" height="153" aria-hidden="true"></canvas>
-        <canvas class="pixel planet earth" id="earth" width="52" height="52" aria-hidden="true"></canvas>
-        <canvas class="pixel planet saturn" id="saturn" width="68" height="50" aria-hidden="true"></canvas>
-        <p class="hero-kicker">★ ★ ★ MEINE PRIVATE HOMEPAGE ★ ★ ★</p>
-        <h1 id="titel">Halo Welt</h1>
-        <p class="hero-sub">~ Willkommen im Cyberspace! ~</p>
-        <span class="new blink">✦ BRANDNEU IM WWW! ✦</span>
-      </section>
-      <section class="panel welcome" aria-labelledby="willkommen">
-        <div>
-          <h2 id="willkommen">★ Hallöchen, Internet! ★</h2>
-          <p>Du bist auf meiner <strong>allerersten Homepage</strong> gelandet! Hier gibt's coole Links, verrückte Farben und mein supergeheimes Gästebuch.</p>
-          <p>Zwischen Einwahlgeräusch und Abendessen hab ich das hier alles selbst zusammengeklickt.</p>
-          <p class="signoff">Viel Spaß beim Surfen!!! &nbsp;:-)</p>
+    </section>
+
+    <div class="page-width content">
+      <section class="welcome surface" id="willkommen" aria-labelledby="willkommen-titel">
+        <div class="welcome-copy">
+          <p class="eyebrow">Brand new on the web!</p>
+          <h2 id="willkommen-titel">Hey there,<br>Internet!</h2>
+          <p>You’ve landed on my <strong>very first homepage</strong>! It’s got cool links, wild colors, and my top-secret guestbook.</p>
+          <p>I put it all together myself between the dial-up screech and dinner.</p>
+          <p class="signoff">Happy surfing! <span class="smile">:-)</span></p>
         </div>
-        <canvas class="pixel pc" id="pc" width="64" height="54" role="img" aria-label="Verpixelter Röhrenmonitor mit einem Smiley"></canvas>
+        <img class="welcome-image" src="images/monitor.webp" width="900" height="600" alt="CRT monitor showing a pixelated smiley face" decoding="async">
       </section>
-      <section class="panel construction" aria-labelledby="baustelle">
-        <canvas class="pixel work-sign" id="sign" width="46" height="34" aria-hidden="true"></canvas>
-        <div class="construction-copy"><h2 class="blink" id="baustelle">UNDER CONSTRUCTION</h2><p>Hier wird noch fleißig gebastelt!</p></div>
-        <canvas class="pixel work-sign" id="cone" width="40" height="36" aria-hidden="true"></canvas>
-      </section>
-      <section class="panel counter-panel" aria-labelledby="zaehler">
-        <h2 id="zaehler">★ Besucherzähler ★</h2>
-        <output class="digits" id="counter" aria-label="Besuche in diesem Browser, mit einem Startwert von 1997">001997</output>
-      </section>
-      <div class="extras">
-        <section class="panel box" id="ich">
-          <h2>☺ Über mich</h2>
-          <p>Meine Hobbys sind durchs WWW surfen, HTML lernen und möglichst viele Farben auf eine Seite quetschen.</p>
+
+      <div class="details-grid">
+        <section class="surface detail" id="ich" aria-labelledby="ich-titel">
+          <h2 id="ich-titel">About Me</h2>
+          <p>My hobbies are surfing the web, learning HTML, and cramming as many colors as possible onto one page.</p>
         </section>
-        <section class="panel box" id="links">
-          <h2>✦ Coole Links</h2>
-          <ul>
-            <li><a href="https://www.spacejam.com/1996/">Space Jam – die Homepage!</a></li>
-            <li><a href="https://www.cameronsworld.net/">Cameron’s World – GeoCities-Collage</a></li>
+
+        <section class="surface detail" id="links" aria-labelledby="links-titel">
+          <h2 id="links-titel">Cool Links</h2>
+          <ul class="link-list">
+            <li><a href="https://www.spacejam.com/1996/">Space Jam – the homepage! <span class="external-arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="https://www.cameronsworld.net/">Cameron’s World – GeoCities collage <span class="external-arrow" aria-hidden="true">→</span></a></li>
           </ul>
         </section>
-        <section class="panel box guestbook" id="gaestebuch">
-          <h2>✎ Gästebuch</h2>
-          <form id="guest-form">
-            <label>Dein Nickname<input name="nickname" required maxlength="35"></label>
-            <label>Dein Eintrag<textarea name="message" required maxlength="280"></textarea></label>
-            <button type="submit" class="button">Eintragen!</button>
+      </div>
+
+      <section class="guestbook" id="gaestebuch" aria-labelledby="gast-titel">
+        <div class="guest-intro">
+          <p class="eyebrow">New on the web</p>
+          <h2 id="gast-titel">Guestbook</h2>
+          <p>Please sign the guestbook.</p>
+        </div>
+        <div class="guest-content">
+          <form id="guest-form" aria-describedby="guest-status">
+            <label>Your nickname
+              <input name="nickname" autocomplete="nickname" required maxlength="35">
+            </label>
+            <label>Your message
+              <textarea name="message" rows="3" required maxlength="280"></textarea>
+            </label>
+            <button type="submit" class="pill">Sign the guestbook <span aria-hidden="true">→</span></button>
           </form>
-          <p id="guest-status" role="status">Die Einträge bleiben in diesem Browser.</p>
+          <p id="guest-status" role="status">Entries are saved in this browser.</p>
           <ul id="entries"></ul>
+        </div>
+      </section>
+
+      <div class="site-notes">
+        <section class="counter-panel" aria-labelledby="zaehler">
+          <h2 id="zaehler">Visitor counter</h2>
+          <output class="digits" id="counter" aria-label="visits in this browser, starting at 1997">001997</output>
+        </section>
+        <section class="construction" aria-labelledby="baustelle">
+          <h2 id="baustelle">Under Construction</h2>
+          <p>Still tinkering with this site!</p>
         </section>
       </div>
-    </main>
-  </div>
-  <div class="ticker bottom" aria-label="Danke fürs Vorbeisurfen!">
-    <div class="ticker-track" aria-hidden="true">
-      <span>★ &nbsp; DANKE FÜRS VORBEISURFEN! &nbsp; ★ &nbsp; DIESES MODEM GLÜHT SEIT 1997 &nbsp; ★ &nbsp; BITTE WEITERKLICKEN &nbsp;</span>
-      <span>★ &nbsp; DANKE FÜRS VORBEISURFEN! &nbsp; ★ &nbsp; DIESES MODEM GLÜHT SEIT 1997 &nbsp; ★ &nbsp; BITTE WEITERKLICKEN &nbsp;</span>
     </div>
-  </div>
-  <footer>© 1997 HALO WELT &nbsp; • &nbsp; Stand: 17.12.1997 <a href="#start">▲ Nach oben</a></footer>
-</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width">
+      <div class="footer-top">
+        <div>
+          <p class="footer-title">Thanks for surfing by!</p>
+          <p>This modem has been running hot since 1997. Keep clicking!</p>
+        </div>
+        <a class="back-to-top" href="#start">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+      <ul class="retro-details" aria-label="About this homepage">
+        <li>You’re on the internet now!</li>
+        <li>Best viewed in 800 × 600</li>
+        <li>100% handmade with HTML</li>
+        <li>56K modem powered</li>
+      </ul>
+      <div class="footer-bottom">
+        <small>© 1997 Hello World <span aria-hidden="true">·</span> Updated <time datetime="1997-12-17">Dec 17, 1997</time></small>
+        <button type="button" class="motion" id="motion" hidden>Enable animation</button>
+      </div>
+    </div>
+  </footer>
+
 <script>
 const motion = document.querySelector('#motion');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let motionEnabled = !reducedMotion.matches;
 
 function setMotion() {
-  document.body.classList.toggle('motion-off', !motionEnabled);
   document.body.classList.toggle('motion-on', motionEnabled);
-  motion.textContent = motionEnabled ? 'Ⅱ Animation aus' : '▶ Animation an';
+  motion.textContent = motionEnabled ? 'Disable animation' : 'Enable animation';
 }
 setMotion();
+motion.hidden = false;
 motion.addEventListener('click', () => {
   motionEnabled = !motionEnabled;
+  setMotion();
+});
+reducedMotion.addEventListener('change', (event) => {
+  motionEnabled = !event.matches;
   setMotion();
 });
 
@@ -246,13 +161,8 @@ try {
 } catch {}
 const count = String(visits).padStart(6, '0');
 const counter = document.querySelector('#counter');
-counter.replaceChildren(...Array.from(count, (digit) => {
-  const span = document.createElement('span');
-  span.textContent = digit;
-  span.setAttribute('aria-hidden', 'true');
-  return span;
-}));
-counter.setAttribute('aria-label', count + ' Besuche in diesem Browser, mit einem Startwert von 1997');
+counter.textContent = count;
+counter.setAttribute('aria-label', count + ' visits in this browser, starting at 1997');
 
 const guestForm = document.querySelector('#guest-form');
 const guestStatus = document.querySelector('#guest-status');
@@ -280,124 +190,19 @@ guestForm.addEventListener('submit', (event) => {
   const nickname = data.get('nickname').trim();
   const message = data.get('message').trim();
   if (!nickname || !message) {
-    guestStatus.textContent = 'Gib bitte einen Nickname und einen Eintrag ein.';
+    guestStatus.textContent = 'Please enter a nickname and a message.';
     return;
   }
   entries = [{nickname, message}, ...entries];
   try {
     localStorage.setItem(guestKey, JSON.stringify(entries));
-    guestStatus.textContent = 'Dein Eintrag wurde in diesem Browser gespeichert!';
+    guestStatus.textContent = 'Your entry was saved in this browser!';
   } catch {
-    guestStatus.textContent = 'Dein Eintrag ist bis zum Neuladen sichtbar.';
+    guestStatus.textContent = 'Your entry will stay visible until you reload the page.';
   }
   renderEntries();
   guestForm.reset();
 });
-
-function pixels(id) {
-  const context = document.getElementById(id).getContext('2d');
-  return (color, x, y, width = 1, height = 1) => {
-    context.fillStyle = color;
-    context.fillRect(x, y, width, height);
-  };
-}
-
-const star = pixels('stars');
-for (let index = 0; index < 205; index++) {
-  const x = (index * 71 + index * index * 19) % 424;
-  const y = (index * 41 + index * index * 7) % 153;
-  const color = ['#33166f','#6739ad','#4d3eae','#9f7de8','#f4e3ff','#43c9ed'][index % 6];
-  star(color,x,y,index % 7 === 0 ? 2 : 1);
-  if (index % 19 === 0) {
-    star(color,x-2,y,5);
-    star(color,x,y-2,1,5);
-    star('#fff',x,y);
-  }
-}
-
-const earth = pixels('earth');
-for (let y = 0; y < 52; y++) {
-  for (let x = 0; x < 52; x++) {
-    const dx = x - 25;
-    const dy = y - 25;
-    const radius = Math.hypot(dx, dy);
-    if (radius > 24) continue;
-    const terrain = Math.sin(x * .24 + Math.cos(y * .31)) + Math.cos(y * .38 - Math.sin(x * .28)) + Math.sin((x + y) * .55) * .25;
-    const light = dx * -.7 + dy * -.55;
-    const palette = terrain > .48 ? ['#174964','#138368','#53d52a','#b8fc67'] : ['#14116a','#2335b0','#296af6','#57e7ff'];
-    const shade = Math.min(3, Math.max(0, Math.floor((light + 23) / 12)));
-    earth(radius > 22.6 && light > 4 ? '#82f7ff' : palette[shade], x, y);
-  }
-}
-
-const saturn = pixels('saturn');
-for (let y = 0; y < 50; y++) {
-  for (let x = 0; x < 68; x++) {
-    const dx = x - 33;
-    const dy = y - 23;
-    const diameter = Math.hypot(dx, dy * 1.09);
-    const ringY = dy + dx * .37 - 2;
-    const ring = Math.hypot(dx / 32, ringY / 8.5);
-    if (ring > .69 && ring < 1.03 && (diameter > 16.4 || ringY > 0)) {
-      saturn(ring > .95 ? '#ffbefe' : ring > .84 ? '#bd53fe' : '#f675ff', x, y);
-    } else if (diameter <= 16.4) {
-      const bands = ['#ff98f3','#e675ff','#ca40e6','#992acb','#8114a7'];
-      const band = Math.max(0, Math.min(4, Math.floor((dy + 16) / 7 + dx * .06)));
-      saturn(bands[band], x, y);
-    }
-  }
-}
-
-const pc = pixels('pc');
-pc('#941acf',3,49,58,3);
-pc('#3d176d',6,47,51,3);
-pc('#17102f',14,3,44,35);
-pc('#eee2ad',11,4,43,32);
-pc('#ffefbb',11,4,43,3);
-pc('#876f72',50,8,7,27);
-pc('#a98c86',16,33,37,5);
-pc('#513b62',15,9,35,23);
-pc('#242059',17,11,31,19);
-pc('#050029',19,12,27,17);
-pc('#268e88',20,13,25,15);
-pc('#16366c',22,14,21,13);
-pc('#7aff8d',27,16,2,3);
-pc('#7aff8d',36,16,2,3);
-pc('#7aff8d',26,22,2,2);
-pc('#7aff8d',37,22,2,2);
-pc('#7aff8d',28,24,9);
-pc('#bcff00',47,34,2,2);
-pc('#a58683',23,38,19,4);
-pc('#eed5a3',10,42,45,5);
-pc('#726284',10,46,46,2);
-for (let x=13; x<47; x+=4) pc('#796685',x,43,2,2);
-
-const sign = pixels('sign');
-for (let y=0; y<32; y++) {
-  const half = Math.min(y,31-y);
-  sign('#180b17',22-half, y+1, 2*half+3);
-  if (half > 1) sign('#ffb400',24-half, y+1, 2*half-1);
-  if (half > 3) sign('#ffe94c',26-half, y+1, 2*half-5);
-}
-sign('#210e21',22,10,5,4);
-sign('#210e21',20,15,7,5);
-sign('#210e21',18,20,4,6);
-sign('#210e21',24,20,3,5);
-sign('#210e21',27,17,5,2);
-sign('#210e21',31,18,2,7);
-sign('#210e21',29,24,6,2);
-
-const cone = pixels('cone');
-for (let y=3; y<29; y++) {
-  const half = Math.floor(y / 3);
-  const white = (y >= 11 && y < 15) || (y >= 20 && y < 24);
-  cone('#251024',19-half,y,2*half+3);
-  cone(white ? '#fff1aa' : '#ff7814',20-half,y,2*half+1);
-  cone(white ? '#b7a3a2' : '#bb3000',20+half,y);
-}
-cone('#2c142b',6,28,30,6);
-cone('#ff9a08',7,28,28,3);
-cone('#b63200',7,31,28,2);
 </script>
 </body>
 </html>
